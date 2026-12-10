@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality excludes zero. A surjection onto Fin 4 rules out an edgeless graph and forces four represented colors.",
+      "clause": "graph-and-coloring",
+      "conclusion": "The witness graph is connected and all four colors occur. Existence of such witnesses is part of the assertion for each positive r.",
+      "definitions": "SimpleGraph on Fin n is a finite undirected simple graph. The subtype G.edgeSet restricts the domain of the color map to its actual edges.",
+      "dependencies": "Mathlib supplies SimpleGraph, Fin, Connected, and Function.Surjective. Relabeling vertices or the four color names preserves the stated combinatorial conditions.",
+      "hypotheses": "The premise on r is 1 ≤ r. Connectedness and surjectivity are conditions on the existential witnesses, and adjacent edges may share a color.",
+      "nonvacuity": "The universal domain includes r = 1. Graph size is existential, and the demand for a witness cannot be satisfied by an empty collection of graphs.",
+      "quantifiers": "For each positive integer r the graph order, the graph, and its coloring are chosen existentially after r. The remaining claims use that same graph and coloring.",
+      "scope_and_credit": "Section 1.1 supplies the paper’s finite connected and surjective coloring conventions. The simple four-color witnessing family is the TrureTuring strengthening of Question 7.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If W is empty this tests the original monochromatic spanning subgraphs. A color subgraph includes isolated vertices before edges are added.",
+      "clause": "color-connecting",
+      "conclusion": "The predicate holds exactly when W is admissible and, in each color, the fiber plus W connects all vertices.",
+      "definitions": "colorEdges selects the fiber of γ over c. fromEdgeSet realizes the union of the fiber and W on the original vertex type, retaining all vertices.",
+      "dependencies": "wildColorGraph depends on colorEdges and Mathlib’s fromEdgeSet on unordered pairs. Keeping the vertex type fixed preserves the spanning convention.",
+      "hypotheses": "Membership of W in the original edge set is explicit. Per-color connectivity refers to the same graph, coloring, and W identified in the target.",
+      "nonvacuity": "For a connected G, setting W to the full finite edge set gives G in every color, so color-connecting sets exist.",
+      "quantifiers": "For each proposed finite set W, IsColorConnecting first requires that W is a subset of the edge set and then quantifies over every color c.",
+      "scope_and_credit": "The color fibers and the requirement of connectedness for every color are from §1.1, pp. 1–2 of Anders et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero minimum is allowed by the definition when every original color graph is connected. It is excluded for the target witnesses by 5r ≥ 5.",
+      "clause": "wild-number",
+      "conclusion": "The separate target conjunct wildNumber G γ = 5 * r asserts the exact minimum, including attainment and the lower bound implicit in a minimum.",
+      "definitions": "Taking sInf of the nonempty subset of natural numbers gives the least feasible cardinality. Finset.card counts edges once.",
+      "dependencies": "The definition uses natural-number sInf, Finset.card, and the previously anchored per-color connectivity predicate.",
+      "hypotheses": "The candidate set must satisfy IsColorConnecting. Since G is connected, its full edge set makes the natural-number set nonempty.",
+      "nonvacuity": "The full edge set is a feasible candidate. As a nonempty set of natural numbers its infimum belongs to the set.",
+      "quantifiers": "The set of feasible sizes is defined by existence of a color-connecting finite edge set of each candidate cardinality k.",
+      "scope_and_credit": "The minimum is the wild number defined in §1.1, p. 2. Its value 5r for this witness family is from the pinned TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge already in W, or one whose endpoints are already in the same component of a color, contributes zero in the corresponding term.",
+      "clause": "dip",
+      "conclusion": "The sum is the decline from the state before insertion to the state after it, and counts exactly the colors whose components are joined by e.",
+      "definitions": "kappa counts connected components. Inserting e into W yields the same component count in a color as passing to the corresponding monochromatic quotient.",
+      "dependencies": "Nat.card counts components on the finite vertex type. wildColorGraph supplies the two spanning graphs and BigOperators sums over the colors.",
+      "hypotheses": "The current state and candidate are from the source graph in every run. Adding e cannot increase a component count, so natural-number subtraction represents the difference.",
+      "nonvacuity": "When a color subgraph is disconnected, connectedness of G gives an original edge crossing its components, which makes positive dip available.",
+      "quantifiers": "For each current W and candidate edge e, one difference is calculated for each color c and summed over the finite color type.",
+      "scope_and_credit": "Section 1.1 defines dip at the initial state. Section 5.2 contracts previously selected edges, which gives the same component counts as inserting them in the spanning color graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Selected or otherwise collapsed edges can have zero dip and their entries remain. All candidate lists have the same length in a fixed original graph.",
+      "clause": "potential",
+      "conclusion": "Each potential is a list of length equal to the original edge count with the same multiplicities as the post-insertion dip values.",
+      "definitions": "The multiset map keeps repeated dip values from different edges. Sorting by ≥ produces a descending list for the lexicographic comparison.",
+      "dependencies": "The potential uses the finite original edge set, the insertion-based dip definition, a multiplicity-preserving multiset map, and descending sort.",
+      "hypotheses": "The input edge collection is G.edgeSet, and dip for each edge is recomputed after the candidate insertion using all four colors.",
+      "nonvacuity": "Surjectivity guarantees that the original edge collection has at least four elements, and examples in §5.2 show contributions including zero.",
+      "quantifiers": "For each candidate e, the potential maps one value for every original edge f after updating the state to insert e W.",
+      "scope_and_credit": "Section 5.2 defines potential as the nonincreasing dip sequence after contraction. Example 5.9 and Table 2 count the zero contribution of a contracted edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At empty W the process can start if some color is disconnected. Once every color is connected, the step guard prevents further additions.",
+      "clause": "greedy-choice",
+      "conclusion": "An admissible selection can be any tied maximizer. The negated strict lexicographic comparison has the maximum orientation, and adding e extends the selected set.",
+      "definitions": "IsGreedyRun starts with empty and extends by a valid IsGreedyStep. The step chooses an unselected edge with maximal dip and uses lexicographic maximum potential for the ties.",
+      "dependencies": "The run constructors depend on IsGreedyStep and Finset.insert. List.Lex compares equal-length potential lists, whose entries are natural numbers.",
+      "hypotheses": "A step requires the current state to be nonterminal, the selected edge unused, and no unselected edge with larger dip or with better potential at equal dip.",
+      "nonvacuity": "Whenever a reachable state is nonterminal, a positive-dip edge is available and a maximum pair of dip and potential exists in the finite set of candidates.",
+      "quantifiers": "At each reachable state, the comparisons range over every unselected original edge. The potential comparison is imposed on each edge tied for the maximum dip.",
+      "scope_and_credit": "Algorithm 5.10, p. 15, gives both comparisons and the empty starting state. Example 5.11, pp. 16–17, explicitly permits choosing among tied maxima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty run is terminal precisely if empty already connects every color. The target wild number 5r excludes that case for its witnesses.",
+      "clause": "terminal-output-exists",
+      "conclusion": "The target includes an explicit existential output for each r-witness, so the universal size clause applies to at least one output.",
+      "definitions": "IsGreedyOutput is a reachable wild set satisfying IsColorConnecting. A reachable intermediate state with a missing color connection fails this predicate.",
+      "dependencies": "The output predicate depends only on the run constructors and the color-connecting test. The target includes it under an existential conjunction.",
+      "hypotheses": "The witness must be reached by steps of the specified greedy process from empty, and every color graph at that state must be connected.",
+      "nonvacuity": "A maximal choice exists at every nonterminal state and each step increases W.card, bounded by the finite full edge set which is color-connecting.",
+      "quantifiers": "The target existentially quantifies one terminal W after fixing the witnesses G and γ. This existential is distinct from quantification over all terminal outputs.",
+      "scope_and_credit": "Algorithm 5.10 returns once the quotient is color-connected. The explicit existential output belongs to the pinned family statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted parameter r = 1 gives error one. Increasing r raises the absolute difference, and the ratio for this witness family is constantly 6/5.",
+      "clause": "exact-sizes-and-gap",
+      "conclusion": "The two cardinalities are 5r and 6r, so the additive error is r. Choosing r above a prescribed bound answers Question 7.5, including its thresholds one and two.",
+      "definitions": "Wild number is the minimum feasible size, while W.card measures the size of an output. Their difference is the additive error of that particular legal output.",
+      "dependencies": "The consequence uses arithmetic on natural cardinalities and the exact conjunction in wishpool_target_prop. Result.claim at the pinned revision has the same quantifiers and sizes.",
+      "hypotheses": "The counted sets must satisfy IsGreedyOutput for the designated connected surjectively four-colored graph. The positive r premise guarantees a positive gap.",
+      "nonvacuity": "The explicit existence of a greedy output gives actual witnesses for the gap in every family member and prevents vacuity of the universal output implication.",
+      "quantifiers": "For each positive r the exact optimum, output existence, and universal size assertion pertain to the same chosen G and γ. The universal includes every terminal output W.",
+      "scope_and_credit": "Anders et al. pose the broad additive question and present one run of size six versus optimum five in Example 5.12. TrureTuring Result.result proves the precise family and every-tie assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d5dde88d8797c2557b3738c1d142a9e17e53c6a3677b80e3b2cecac40557687",
+  "repository": "lean4human/L4H-20261210-033134-F4D9-AndersEtAlWildNumberGreedyGap",
+  "reviewer_operation": "site-review-lArUgl7i3sAHlwQIbfwOcpVukoRfiRpLe2IgqoPReTo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question, the preceding open-question context, the one-run wheel example, and the color, dip, potential, and stopping conventions were checked against arXiv:2508.06711v1. The frozen README and Lean target include the graph domain, represented colors, feasible edge sets, exact minimum, selection rules, output existence, and the size of every output. The stated unbounded additive error follows by subtracting the two exact sizes. The paper receives credit for the question and the wheel example, and the pinned TrureTuring declaration receives credit for the exact quantified family.",
+  "source_digest": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e",
+  "target_id": "proposition"
+}

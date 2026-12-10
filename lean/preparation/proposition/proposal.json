@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 1$, there exists a finite connected simple graph $G$ with a surjective edge coloring $\\gamma\\colon E(G)\\to\\{1,2,3,4\\}$",
+      "id": "graph-and-coloring",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r → ∃ n : ℕ, ∃ G : SimpleGraph (Fin n), ∃ γ : G.edgeSet → Fin 4,\n    G.Connected ∧ Function.Surjective γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set of wild edges $W\\subseteq E(G)$ and a color $c$, let $G_c^W$ be the spanning subgraph with edges $W\\cup\\gamma^{-1}(\\{c\\})$. The set $W$ is color-connecting if each $G_c^W$ is connected.",
+      "id": "color-connecting",
+      "lean_fragment": "(W : Set (Sym2 V)) ⊆ G.edgeSet ∧\n    ∀ c, (WildNumberGreedyGap.wildColorGraph G γ W c).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The wild number $\\operatorname{wld}(G)$ is the minimum size of a color-connecting set.",
+      "id": "wild-number",
+      "lean_fragment": "sInf {k | ∃ W : Finset (Sym2 V), WildNumberGreedyGap.IsColorConnecting G γ W ∧ W.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta_W(e)=\\sum_c\\bigl(\\kappa(G_c^W)-\\kappa(G_c^{W\\cup\\{e\\}})\\bigr).",
+      "id": "dip",
+      "lean_fragment": "∑ c : C, (WildNumberGreedyGap.kappa (WildNumberGreedyGap.wildColorGraph G γ W c) -\n    WildNumberGreedyGap.kappa (WildNumberGreedyGap.wildColorGraph G γ (insert e W) c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The potential of $e$ is the list of values $\\delta_{W\\cup\\{e\\}}(f)$ for all $f\\in E(G)$, sorted in nonincreasing order with repetitions. This counts each original edge, including edges whose dip is zero after contraction.",
+      "id": "potential",
+      "lean_fragment": "((WildNumberGreedyGap.edges G).val.map (WildNumberGreedyGap.dip G γ (insert e W))).sort (· ≥ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Starting at $W=\\varnothing$, the algorithm adds an unselected edge of maximum dip with lexicographically greatest potential among edges of that dip. All choices with the same maximal dip and potential are allowed.",
+      "id": "greedy-choice",
+      "lean_fragment": "def WildNumberGreedyGap.IsGreedyStep (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) (e : Sym2 V) : Prop :=\n  ¬ WildNumberGreedyGap.IsColorConnecting G γ W ∧ e ∈ WildNumberGreedyGap.edges G \\ W ∧\n    (∀ f ∈ WildNumberGreedyGap.edges G \\ W,\n      WildNumberGreedyGap.dip G γ W f ≤ WildNumberGreedyGap.dip G γ W e) ∧\n    ∀ f ∈ WildNumberGreedyGap.edges G \\ W,\n      WildNumberGreedyGap.dip G γ W f = WildNumberGreedyGap.dip G γ W e →\n      ¬ List.Lex (· < ·) (WildNumberGreedyGap.potential G γ W e)\n        (WildNumberGreedyGap.potential G γ W f)\n\ninductive WildNumberGreedyGap.IsGreedyRun (G : SimpleGraph V) (γ : G.edgeSet → C) :\n    Finset (Sym2 V) → Prop\n  | empty : WildNumberGreedyGap.IsGreedyRun G γ ∅\n  | step {W : Finset (Sym2 V)} {e : Sym2 V} :\n      WildNumberGreedyGap.IsGreedyRun G γ W → WildNumberGreedyGap.IsGreedyStep G γ W e →\n      WildNumberGreedyGap.IsGreedyRun G γ (insert e W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Algorithm 5.10 has at least one output on $(G,\\gamma)$.",
+      "id": "terminal-output-exists",
+      "lean_fragment": "(∃ W, WildNumberGreedyGap.IsGreedyOutput G γ W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- the wild number $\\operatorname{wld}(G)$ is $5r$.\n- Algorithm 5.10 has at least one output on $(G,\\gamma)$.\n- every output $W$ on $(G,\\gamma)$ has $|W|=6r$.\n\nThe additive error is then $6r-5r=r$ for every legal tie choice, so it can exceed any prescribed bound.",
+      "id": "exact-sizes-and-gap",
+      "lean_fragment": "WildNumberGreedyGap.wildNumber G γ = 5 * r ∧\n      (∃ W, WildNumberGreedyGap.IsGreedyOutput G γ W) ∧\n      ∀ W, WildNumberGreedyGap.IsGreedyOutput G γ W → W.card = 6 * r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a finite connected simple four-colored witness for each positive r. Every legal greedy output has size 6r and the minimum is 5r, so the gap is r.",
+      "credit": "Katie Anders, Briana Foster-Greenwood, Rebecca Garcia, and Naomi Krawzik posed Question 7.5 and showed a wheel run with gap one. TrureTuring Result.result proves the precise family.",
+      "motivation": "Question 7.5 asks how far a greedy color-connecting wild set can exceed the minimum number of wild edges.",
+      "statement": "Question 7.5 asks how many more edges Algorithm 5.10 can select than an optimal wild set. Prove the following precise strengthening.\n\nFor every integer $r\\ge 1$, there exists a finite connected simple graph $G$ with a surjective edge coloring $\\gamma\\colon E(G)\\to\\{1,2,3,4\\}$ such that\n\n- the wild number $\\operatorname{wld}(G)$ is $5r$.\n- Algorithm 5.10 has at least one output on $(G,\\gamma)$.\n- every output $W$ on $(G,\\gamma)$ has $|W|=6r$.\n\nThe additive error is then $6r-5r=r$ for every legal tie choice, so it can exceed any prescribed bound.",
+      "title": "Unbounded additive error in the greedy wild-set algorithm (Anders et al., Question 7.5)"
+    },
+    "zh": {
+      "contribution": "对每个正整数 r，目标给出一个有限连通简单图及满射四色边着色，最优通配边集大小为 5r，每种合法贪心输出大小均为 6r。",
+      "credit": "Katie Anders、Briana Foster-Greenwood、Rebecca Garcia 和 Naomi Krawzik 提出第 7.5 问，并在例 5.12 给出一次误差为一的运行。四色图族由 TrureTuring 的固定声明 Result.result 证明。",
+      "motivation": "Anders 等在第 7.5 问中询问，贪心算法选出的颜色连通通配边集比最优通配边集最多多出多少条边。",
+      "statement": "第 7.5 问询问算法 5.10 选出的边比最优通配边集多多少条。证明以下更强的精确结论。\n\n对每个整数 $r\\ge 1$，存在有限连通简单图 $G$ 及满射边着色 $\\gamma\\colon E(G)\\to\\{1,2,3,4\\}$，满足以下条件。\n\n- 通配数 $\\operatorname{wld}(G)$ 等于 $5r$。\n- 算法 5.10 在 $(G,\\gamma)$ 上至少有一个输出。\n- 算法在 $(G,\\gamma)$ 上的每个输出 $W$ 都满足 $|W|=6r$。\n\n因此，无论怎样处理合法的平局，加性误差均为 $6r-5r=r$，可以超过任意给定上界。",
+      "title": "贪心通配边集算法的加性误差无界（Anders 等第 7.5 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033134-F4D9-AndersEtAlWildNumberGreedyGap",
+  "review_scope": {
+    "boundary_cases": "The parameter starts at one. The empty wild set is the initial state and is terminal exactly when every color is already connected. The target graphs have positive optimum.",
+    "correspondence": {
+      "conclusion": "The chosen graph has wild number exactly 5r, admits a greedy output, and every terminal output has 6r edges. Hence the additive gap r is unbounded.",
+      "correspondence": "The frozen Lean statement uses a finite vertex ordinal, edge-subtype coloring, component counts on spanning subgraphs, and an inductive relation that retains every tied maximizing step.",
+      "definitions": "Section 1.1 gives the surjective coloring and color-connecting minimum. Section 5.2 and Examples 5.9 and 5.11 fix the dip-first, descending-potential tie rule and the terminal return.",
+      "hypotheses": "The positive natural number r is quantified universally. Finite order, a connected simple graph, and a surjective coloring onto four colors are existential witness conditions.",
+      "reviewer": "site-review-lArUgl7i3sAHlwQIbfwOcpVukoRfiRpLe2IgqoPReTo",
+      "scope": "The exact four-color, every-tie family answers the additive thresholds in Question 7.5. The family has constant ratio 6/5 and the target addresses additive error.",
+      "source_statement": "Anders et al., arXiv:2508.06711v1, §7, Question 7.5, p. 21 asks how far Algorithm 5.10 can exceed the wild number. The frozen source identifies a precise strengthening."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the graph predicates locally. The separately prepared proof adapter imports the fixed TrureTuring Result module.",
+    "domains": "Fin n represents arbitrary finite size, Fin 4 represents four abstract colors, and Finset (Sym2 (Fin n)) represents the selected undirected edges subject to edge membership.",
+    "nonvacuity": "All original edges form a feasible wild set for a connected graph. The explicit existential greedy output conjunct ensures that the universal size requirement describes actual outputs.",
+    "preparer": "site-publication-0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
+    "reviewer": "site-review-lArUgl7i3sAHlwQIbfwOcpVukoRfiRpLe2IgqoPReTo",
+    "source_sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e",
+    "target_digest": "8746b7c3bb40fd1695b4c72763ca59aa7fd94f98afe80f64fcbf84d7e3fcda9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Katie Anders",
+      "Briana Foster-Greenwood",
+      "Rebecca Garcia",
+      "Naomi Krawzik"
+    ],
+    "locator": "§7, Question 7.5, printed and PDF p. 21 (additive error).",
+    "path": "README.md",
+    "prior_credit": "Anders, Foster-Greenwood, Garcia, and Krawzik pose Question 7.5 and exhibit an additive gap of one for the wheel in Example 5.12. The cited TrureTuring declaration proves the four-color family with optimum 5r and size 6r for every greedy output, for every positive r.",
+    "revision": "0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
+    "sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e"
+  },
+  "source_digest": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e",
+  "sources": {
+    "README.md": {
+      "sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped BigOperators\n\nvariable {V : Type*} [Fintype V] [DecidableEq V] {C : Type*} [Fintype C]\n\nnoncomputable def WildNumberGreedyGap.kappa (H : SimpleGraph V) : ℕ :=\n  Nat.card H.ConnectedComponent\n\nnoncomputable def WildNumberGreedyGap.edges (G : SimpleGraph V) : Finset (Sym2 V) :=\n  (Set.toFinite G.edgeSet).toFinset\n\ndef WildNumberGreedyGap.colorEdges (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (c : C) : Set (Sym2 V) :=\n  {e | ∃ h : e ∈ G.edgeSet, γ ⟨e, h⟩ = c}\n\ndef WildNumberGreedyGap.wildColorGraph (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) (c : C) : SimpleGraph V :=\n  SimpleGraph.fromEdgeSet ((W : Set (Sym2 V)) ∪ WildNumberGreedyGap.colorEdges G γ c)\n\ndef WildNumberGreedyGap.IsColorConnecting (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) : Prop :=\n  (W : Set (Sym2 V)) ⊆ G.edgeSet ∧\n    ∀ c, (WildNumberGreedyGap.wildColorGraph G γ W c).Connected\n\nnoncomputable def WildNumberGreedyGap.wildNumber (G : SimpleGraph V)\n    (γ : G.edgeSet → C) : ℕ :=\n  sInf {k | ∃ W : Finset (Sym2 V), WildNumberGreedyGap.IsColorConnecting G γ W ∧ W.card = k}\n\nnoncomputable def WildNumberGreedyGap.dip (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) (e : Sym2 V) : ℕ :=\n  ∑ c : C, (WildNumberGreedyGap.kappa (WildNumberGreedyGap.wildColorGraph G γ W c) -\n    WildNumberGreedyGap.kappa (WildNumberGreedyGap.wildColorGraph G γ (insert e W) c))\n\n/-- The dip values after inserting the candidate, counted once for each original edge. -/\nnoncomputable def WildNumberGreedyGap.potential (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) (e : Sym2 V) : List ℕ :=\n  ((WildNumberGreedyGap.edges G).val.map (WildNumberGreedyGap.dip G γ (insert e W))).sort (· ≥ ·)\n\n/-- Prioritize the largest dip, then the lexicographically largest potential. -/\ndef WildNumberGreedyGap.IsGreedyStep (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) (e : Sym2 V) : Prop :=\n  ¬ WildNumberGreedyGap.IsColorConnecting G γ W ∧ e ∈ WildNumberGreedyGap.edges G \\ W ∧\n    (∀ f ∈ WildNumberGreedyGap.edges G \\ W,\n      WildNumberGreedyGap.dip G γ W f ≤ WildNumberGreedyGap.dip G γ W e) ∧\n    ∀ f ∈ WildNumberGreedyGap.edges G \\ W,\n      WildNumberGreedyGap.dip G γ W f = WildNumberGreedyGap.dip G γ W e →\n      ¬ List.Lex (· < ·) (WildNumberGreedyGap.potential G γ W e)\n        (WildNumberGreedyGap.potential G γ W f)\n\ninductive WildNumberGreedyGap.IsGreedyRun (G : SimpleGraph V) (γ : G.edgeSet → C) :\n    Finset (Sym2 V) → Prop\n  | empty : WildNumberGreedyGap.IsGreedyRun G γ ∅\n  | step {W : Finset (Sym2 V)} {e : Sym2 V} :\n      WildNumberGreedyGap.IsGreedyRun G γ W → WildNumberGreedyGap.IsGreedyStep G γ W e →\n      WildNumberGreedyGap.IsGreedyRun G γ (insert e W)\n\ndef WildNumberGreedyGap.IsGreedyOutput (G : SimpleGraph V) (γ : G.edgeSet → C)\n    (W : Finset (Sym2 V)) : Prop :=\n  WildNumberGreedyGap.IsGreedyRun G γ W ∧ WildNumberGreedyGap.IsColorConnecting G γ W\n\n/-- Question 7.5, in the precise four-color family formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r → ∃ n : ℕ, ∃ G : SimpleGraph (Fin n), ∃ γ : G.edgeSet → Fin 4,\n    G.Connected ∧ Function.Surjective γ ∧ WildNumberGreedyGap.wildNumber G γ = 5 * r ∧\n      (∃ W, WildNumberGreedyGap.IsGreedyOutput G γ W) ∧\n      ∀ W, WildNumberGreedyGap.IsGreedyOutput G γ W → W.card = 6 * r\n",
+    "state": "preparing",
+    "target_digest": "8746b7c3bb40fd1695b4c72763ca59aa7fd94f98afe80f64fcbf84d7e3fcda9d"
+  },
+  "target_id": "proposition"
+}
