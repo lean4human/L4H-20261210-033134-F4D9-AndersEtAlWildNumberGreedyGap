@@ -24,6 +24,30 @@
           "value": "四色已足以产生无界的加性误差。该图族在每种合法平局选择下都产生误差 $r$，因而更换平局处理规则也无法避免这一误差。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter starts at one. The empty wild set is the initial state and is terminal exactly when every color is already connected. The target graphs have positive optimum.",
+        "correspondence": {
+          "conclusion": "The chosen graph has wild number exactly 5r, admits a greedy output, and every terminal output has 6r edges. Hence the additive gap r is unbounded.",
+          "correspondence": "The frozen Lean statement uses a finite vertex ordinal, edge-subtype coloring, component counts on spanning subgraphs, and an inductive relation that retains every tied maximizing step.",
+          "definitions": "Section 1.1 gives the surjective coloring and color-connecting minimum. Section 5.2 and Examples 5.9 and 5.11 fix the dip-first, descending-potential tie rule and the terminal return.",
+          "hypotheses": "The positive natural number r is quantified universally. Finite order, a connected simple graph, and a surjective coloring onto four colors are existential witness conditions.",
+          "reviewer": "site-review-lArUgl7i3sAHlwQIbfwOcpVukoRfiRpLe2IgqoPReTo",
+          "scope": "The exact four-color, every-tie family answers the additive thresholds in Question 7.5. The family has constant ratio 6/5 and the target addresses additive error.",
+          "source_statement": "Anders et al., arXiv:2508.06711v1, §7, Question 7.5, p. 21 asks how far Algorithm 5.10 can exceed the wild number. The frozen source identifies a precise strengthening."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the graph predicates locally. The separately prepared proof adapter imports the fixed TrureTuring Result module.",
+        "domains": "Fin n represents arbitrary finite size, Fin 4 represents four abstract colors, and Finset (Sym2 (Fin n)) represents the selected undirected edges subject to edge membership.",
+        "evidence": {
+          "audit_sha256": "4580a25fb2eb6f4e7cc5b7c7ed16a4eed53b67ef9009e6debc333ae2b3dc06fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d5dde88d8797c2557b3738c1d142a9e17e53c6a3677b80e3b2cecac40557687"
+        },
+        "nonvacuity": "All original edges form a feasible wild set for a connected graph. The explicit existential greedy output conjunct ensures that the universal size requirement describes actual outputs.",
+        "preparer": "site-publication-0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
+        "reviewer": "site-review-lArUgl7i3sAHlwQIbfwOcpVukoRfiRpLe2IgqoPReTo",
+        "source_sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e",
+        "target_digest": "8746b7c3bb40fd1695b4c72763ca59aa7fd94f98afe80f64fcbf84d7e3fcda9d"
+      },
       "source": {
         "authors": [
           "Katie Anders",
@@ -37,7 +61,7 @@
         "revision": "0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
         "sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8746b7c3bb40fd1695b4c72763ca59aa7fd94f98afe80f64fcbf84d7e3fcda9d"
     }
   }
