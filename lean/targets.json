@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033134-F4D9-AndersEtAlWildNumberGreedyGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Question 7.5 asks how many more edges Algorithm 5.10 can select than an optimal wild set. Prove the following precise strengthening.\n\nFor every integer $r\\ge 1$, there exists a finite connected simple graph $G$ with a surjective edge coloring $\\gamma\\colon E(G)\\to\\{1,2,3,4\\}$ such that\n\n- the wild number $\\operatorname{wld}(G)$ is $5r$.\n- Algorithm 5.10 has at least one output on $(G,\\gamma)$.\n- every output $W$ on $(G,\\gamma)$ has $|W|=6r$.\n\nThe additive error is then $6r-5r=r$ for every legal tie choice, so it can exceed any prescribed bound.",
+          "title": "Unbounded additive error in the greedy wild-set algorithm (Anders et al., Question 7.5)",
+          "value": "Four colors suffice for unbounded additive error. The family forces the gap $r$ for every legal tie choice, so changing the tie rule cannot avoid this error."
+        },
+        "zh": {
+          "statement": "第 7.5 问询问算法 5.10 选出的边比最优通配边集多多少条。证明以下更强的精确结论。\n\n对每个整数 $r\\ge 1$，存在有限连通简单图 $G$ 及满射边着色 $\\gamma\\colon E(G)\\to\\{1,2,3,4\\}$，满足以下条件。\n\n- 通配数 $\\operatorname{wld}(G)$ 等于 $5r$。\n- 算法 5.10 在 $(G,\\gamma)$ 上至少有一个输出。\n- 算法在 $(G,\\gamma)$ 上的每个输出 $W$ 都满足 $|W|=6r$。\n\n因此，无论怎样处理合法的平局，加性误差均为 $6r-5r=r$，可以超过任意给定上界。",
+          "title": "贪心通配边集算法的加性误差无界（Anders 等第 7.5 问）",
+          "value": "四色已足以产生无界的加性误差。该图族在每种合法平局选择下都产生误差 $r$，因而更换平局处理规则也无法避免这一误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Katie Anders",
+          "Briana Foster-Greenwood",
+          "Rebecca Garcia",
+          "Naomi Krawzik"
+        ],
+        "locator": "§7, Question 7.5, printed and PDF p. 21 (additive error).",
+        "path": "README.md",
+        "prior_credit": "Anders, Foster-Greenwood, Garcia, and Krawzik pose Question 7.5 and exhibit an additive gap of one for the wheel in Example 5.12. The cited TrureTuring declaration proves the four-color family with optimum 5r and size 6r for every greedy output, for every positive r.",
+        "revision": "0a0143f010649f1b46f8b6c7f8a74f71f07f0396",
+        "sha256": "f69784e35e79222c96fce97c8bc3e041a4a3ada20aa1125ff34f23937ed5fc6e"
+      },
+      "state": "preparing",
+      "target_digest": "8746b7c3bb40fd1695b4c72763ca59aa7fd94f98afe80f64fcbf84d7e3fcda9d"
+    }
+  }
 }
