@@ -4,7 +4,7 @@ import D5.S3.Combinatorics.EdgeLabeling.WildNumber.Result
 
 open D5.S3.Combinatorics.EdgeLabeling.WildNumber.Greedy
 
-private theorem importGreedyRun {n : ℕ} (G : SimpleGraph (Fin n)) (γ : G.edgeSet → Fin 4)
+private theorem toTargetGreedyRun {n : ℕ} (G : SimpleGraph (Fin n)) (γ : G.edgeSet → Fin 4)
     {W : Finset (Sym2 (Fin n))} (h : IsGreedyRun G γ W) :
     WildNumberGreedyGap.IsGreedyRun G γ W := by
   induction h with
@@ -22,6 +22,6 @@ theorem wishpool_solution : wishpool_target_prop := by
   intro r hr
   obtain ⟨n, G, γ, hG, hγ, hwild, ⟨W, hWrun, hWconnected⟩, hsize⟩ :=
     D5.S3.Combinatorics.EdgeLabeling.WildNumber.Result.result r hr
-  refine ⟨n, G, γ, hG, hγ, hwild, ⟨W, importGreedyRun G γ hWrun, hWconnected⟩, ?_⟩
+  refine ⟨n, G, γ, hG, hγ, hwild, ⟨W, toTargetGreedyRun G γ hWrun, hWconnected⟩, ?_⟩
   intro U hU
   exact hsize U ⟨exportGreedyRun G γ hU.1, hU.2⟩
